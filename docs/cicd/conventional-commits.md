@@ -57,6 +57,10 @@ La consulta previa mostraba merge y rebase habilitados, sin PR obligatorio y sin
 
 ## Validación del PR en GitHub
 
-El plan aprobado exige publicar `ci/conventional-commits`, comprobar **Conventional Commits** y **CI Required**, editar temporalmente el título a uno inválido, registrar el fallo y restaurar el título convencional. Las URLs y resultados reales se incorporarán al completar la ejecución. Los casos de commits inválidos se verifican en los repositorios temporales de las pruebas locales; no se publican commits inválidos.
+Se publicó el [PR #7](https://github.com/FacundoBustelo/devops-tp/pull/7) desde `ci/conventional-commits`, con el commit inicial `a9d0c56` y el título `ci: validar Conventional Commits en pull requests`.
+
+La [primera ejecución](https://github.com/FacundoBustelo/devops-tp/actions/runs/50307842519) aprobó Conventional Commits, Quality, Observability y las dos variantes de PHPUnit. Oracle detectó que su prueba existente del gate no suministraba la nueva variable `CONVENTIONAL_COMMITS`. El commit `3db9160` actualiza esa fixture con éxito para PR y omisión para release, conservando los casos negativos. Los **14 tests de Oracle** pasan localmente tras el ajuste. La [ejecución del ajuste](https://github.com/FacundoBustelo/devops-tp/actions/runs/50308723383) permite revisar el resultado remoto.
+
+La descripción del PR registra los enlaces definitivos de Actions, el SHA de head, el fallo intencional por título inválido, el bloqueo del gate y la recuperación al restaurar el título. Ese registro se completa tras terminar las ejecuciones, sin necesitar otro commit que vuelva a disparar CI. Los casos de commits inválidos se verifican en repositorios temporales locales; no se publican commits inválidos.
 
 No se crearán tags ni se publicarán imágenes o despliegues. La omisión de los jobs exclusivos de PR durante releases se verifica localmente; no se ejecutará una release para esta demostración.

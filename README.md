@@ -237,7 +237,7 @@ npm run test:commits
 
 Si falla el título, editarlo en GitHub y comprobar la nueva ejecución. Si falla un commit publicado, agregar un commit válido después no corrige el anterior: crear una rama nueva desde `origin/main`, trasladar los cambios sin sus commits inválidos (por ejemplo, `git cherry-pick --no-commit <sha>` y luego un commit convencional por cambio coherente), abrir un PR sustituto y cerrar el anterior. No reescribir ni forzar el push del historial publicado. Validar el rango y el título antes de enviar el PR.
 
-En GitHub, habilitar únicamente **Squash and merge**, con el título del PR como mensaje predeterminado y cuerpo vacío. Aun usando squash, cada commit del PR se valida. El ruleset de `main` debe exigir PR, **CI Required**, rama actualizada y ausencia de bypass ordinarios. La [evidencia de Conventional Commits](docs/cicd/conventional-commits.md) registra las pruebas locales, la configuración remota observada y los pasos pendientes para demostrar el bloqueo y la integración en GitHub.
+En GitHub, habilitar únicamente **Squash and merge**, con el título del PR como mensaje predeterminado y cuerpo vacío. Aun usando squash, cada commit del PR se valida. El ruleset de `main` debe exigir PR, **CI Required**, rama actualizada y ausencia de bypass ordinarios. La [evidencia de Conventional Commits](docs/cicd/conventional-commits.md) registra las pruebas locales y la configuración remota verificada; el PR enlazado contiene la evidencia final del bloqueo y su recuperación en GitHub.
 
 ## Diagramas y diagnóstico
 
