@@ -1,0 +1,15 @@
+{
+  "name": "devops-tp",
+  "private": true,
+  "scripts": {
+    "lint:commit": "node scripts/ci/lint-commits.mjs",
+    "test:commits": "node --test tests/ci/conventional-commits.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
+  }
+}

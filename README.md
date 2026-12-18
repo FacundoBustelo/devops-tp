@@ -175,7 +175,7 @@ Con Node.js disponible y vendor del lock en el host, `node scripts/verify-docs.m
 
 ## CI y publicación de imágenes
 
-`.github/workflows/ci.yml` corre en cada PR hacia `main` y puede reutilizarse mediante `workflow_call`. Calidad ejecuta Pint, las seis pruebas existentes de OpenAPI y las pruebas de protección del publicador. PHPUnit corre en una matriz SQLite/MySQL, usando el target `development`, las configuraciones existentes y `compose.audit-test.yaml`. El job `observability` valida los runtimes, métricas SQLite compartidas, seguridad, reglas y Grafana sin GIPHY. El job final **CI Required** exige éxito de calidad, observabilidad y de toda la matriz, aunque haya fallos, cancelaciones o jobs omitidos. No hay filtros por archivos que dejen PRs sin check.
+`.github/workflows/ci.yml` corre al abrir, actualizar, reabrir o editar un PR hacia `main` y puede reutilizarse mediante `workflow_call`. Calidad ejecuta Pint, las seis pruebas existentes de OpenAPI y las pruebas de protección del publicador. PHPUnit corre en una matriz SQLite/MySQL, usando el target `development`, las configuraciones existentes y `compose.audit-test.yaml`. El job `observability` valida los runtimes, métricas SQLite compartidas, seguridad, reglas y Grafana sin GIPHY. El job final **CI Required** exige éxito de calidad, observabilidad y de toda la matriz; en PRs también exige **Oracle deployment** y **Conventional Commits**. Fallos, cancelaciones y omisiones inesperadas bloquean el gate. Al reutilizar CI para releases, ambos jobs exclusivos de PR deben quedar omitidos: no se revisa el historial de commits de la release. No hay filtros por archivos que dejen PRs sin check.
 
 Se pueden repetir los jobs sin preparar `.env` (Docker Engine, Buildx, Compose moderno y Python 3; las pruebas de imágenes finales también necesitan Node.js 22 o superior):
 
@@ -201,6 +201,43 @@ El job verifica que ambos repositorios sean públicos y que ninguna de las dos v
 La release registra versión, SHA completo, plataforma, identificadores de imágenes probadas y digests publicados en logs y en el resumen de Actions. El archivo temporal `release-images.json` enlaza las imágenes probadas con el publicador; este rechaza cambios de identificador. Las releases se serializan y no se cancelan automáticamente. Docker Hub no ofrece una transacción conjunta para los dos pushes: si uno falla después del otro, la release queda **fallida y parcial**. No reejecutar esa versión ni borrar tags para reutilizarla; investigar y preparar una versión nueva con autorización. Los checks de existencia rechazan tags ya publicados, pero no son una escritura atómica: reservar estos repositorios a este flujo y habilitar [tags inmutables en Docker Hub](https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/) para impedir carreras con escritores externos.
 
 La [evidencia de fase 4](docs/cicd/validation.md) distingue las comprobaciones locales de las pendientes en GitHub y Docker Hub, e incluye un comando para probar las imágenes finales sin publicarlas. No hay despliegue automático.
+
+## Conventional Commits
+
+Cada commit nuevo del PR y su título deben usar `tipo(alcance opcional): descripción`, con un máximo de **72 caracteres** en la primera línea, incluyendo tipo y alcance. Tipos admitidos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` y `revert`. El tipo va en minúsculas; la descripción puede estar en español o inglés y usar mayúsculas apropiadas, sin punto final. La revisión humana comprueba **atomicidad** (un cambio coherente por commit) e **imperativo** (por ejemplo, “agregar login” o “add login”); commitlint valida la estructura.
+
+```text
+feat(auth): agregar login
+docs: actualizar instrucciones
+fix: Corregir integración con GIPHY
+feat(api)!: cambiar el contrato de respuesta
+```
+
+Los cambios incompatibles admiten `!` después del tipo/alcance, un pie `BREAKING CHANGE: descripción` separado por una línea vacía, o ambos:
+
+```text
+feat(api): cambiar el contrato de respuesta
+
+BREAKING CHANGE: usar el campo data en lugar de result
+```
+
+Se rechazan los mensajes vacíos o compuestos solo por espacios y saltos de línea. `npm run lint:commit` comprueba los mensajes originales del rango antes de ejecutar commitlint e informa el SHA del commit vacío, aunque haya commits válidos posteriores.
+
+Con Node.js 22, instalar las dependencias fijadas y validar localmente:
+
+```bash
+npm ci
+printf '%s\n' 'feat(auth): agregar login' | npm run lint:commit -- --verbose
+git fetch origin main
+npm run lint:commit -- --from origin/main --to HEAD --verbose
+npm run test:commits
+```
+
+**Conventional Commits** usa los SHA de base y cabecera del evento del PR y todo el historial disponible. Excluye los commits ya alcanzables desde la base y el merge sintético de Actions. No hay excepciones automáticas: un commit propio como `Merge branch 'main' into feature`, `fixup! …`, `Revert "…"` o `v1.2.3` falla. Un revert debe usar, por ejemplo, `revert: restaurar comportamiento anterior`. El título se transmite mediante una variable de entorno y stdin; editar solamente el título vuelve a ejecutar CI.
+
+Si falla el título, editarlo en GitHub y comprobar la nueva ejecución. Si falla un commit publicado, agregar un commit válido después no corrige el anterior: crear una rama nueva desde `origin/main`, trasladar los cambios sin sus commits inválidos (por ejemplo, `git cherry-pick --no-commit <sha>` y luego un commit convencional por cambio coherente), abrir un PR sustituto y cerrar el anterior. No reescribir ni forzar el push del historial publicado. Validar el rango y el título antes de enviar el PR.
+
+En GitHub, habilitar únicamente **Squash and merge**, con el título del PR como mensaje predeterminado y cuerpo vacío. Aun usando squash, cada commit del PR se valida. El ruleset de `main` debe exigir PR, **CI Required**, rama actualizada y ausencia de bypass ordinarios. La [evidencia de Conventional Commits](docs/cicd/conventional-commits.md) registra las pruebas locales, la configuración remota observada y los pasos pendientes para demostrar el bloqueo y la integración en GitHub.
 
 ## Diagramas y diagnóstico
 

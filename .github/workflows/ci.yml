@@ -3,12 +3,42 @@ name: CI
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
   workflow_call:
 
 permissions:
   contents: read
 
 jobs:
+  conventional-commits:
+    name: Conventional Commits
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:commits
+      - name: Validate every PR commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run lint:commit -- --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npm run lint:commit -- --verbose
+
   quality:
     name: Quality
     runs-on: ubuntu-24.04
@@ -64,7 +94,7 @@ jobs:
   required:
     name: CI Required
     if: ${{ always() }}
-    needs: [quality, phpunit, observability, oracle]
+    needs: [quality, phpunit, observability, oracle, conventional-commits]
     runs-on: ubuntu-24.04
     timeout-minutes: 1
     steps:
@@ -74,11 +104,14 @@ jobs:
           PHPUNIT: ${{ needs.phpunit.result }}
           OBSERVABILITY: ${{ needs.observability.result }}
           ORACLE: ${{ needs.oracle.result }}
+          CONVENTIONAL_COMMITS: ${{ needs.conventional-commits.result }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           test "$QUALITY" = success && test "$PHPUNIT" = success && test "$OBSERVABILITY" = success || exit 1
           if [ "$EVENT_NAME" = pull_request ]; then
             test "$ORACLE" = success
+            test "$CONVENTIONAL_COMMITS" = success
           else
             test "$ORACLE" = skipped
+            test "$CONVENTIONAL_COMMITS" = skipped
           fi
