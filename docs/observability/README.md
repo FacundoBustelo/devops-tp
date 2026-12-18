@@ -2,6 +2,8 @@
 
 Los eventos HTTP JSON están activos con el Compose principal. Prometheus, Grafana y el almacenamiento de métricas son opcionales. MySQL conserva negocio y auditoría; SQLite almacena únicamente agregados operativos locales. No se instala APCu ni se agrega Redis, Alertmanager u otro servicio.
 
+La [validación de logs JSON](json-logs.md) incluye una demostración aislada de 2xx/4xx/5xx, evidencia de correlación, búsqueda por UUID y la política de rotación por tamaño.
+
 ```mermaid
 flowchart LR
   cliente -->|8080 público| nginx
