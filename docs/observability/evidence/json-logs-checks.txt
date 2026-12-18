@@ -1,0 +1,25 @@
+Validación local: 2026-12-18 UTC
+Standalone JSON demo: exit 0; evidence=json-logs.json
+Quality: exit 0; Pint 129 files; OpenAPI 6 tests / 328 assertions; publisher 7 tests
+SQLite: exit 0; 79 tests / 2780 assertions
+Observability: exit 0; selected output follows:
+PASS base Compose: API, logs, health, Swagger; no metrics directory or monitoring services
+PASS public security: 78 raw requests
+PASS Grafana authentication, provisioning and real datasource queries: [{"panel": "Solicitudes por segundo", "series": 1, "values": ["0"]}, {"panel": "Tráfico por ruta y estado", "series": 30, "values": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]}, {"panel": "Errores 4xx", "series": 1, "values": ["0"]}, {"panel": "Errores 5xx", "series": 1, "values": ["0"]}, {"panel": "Porcentaje 5xx", "series": 0, "values": []}, {"panel": "Latencia media", "series": 0, "values": []}, {"panel": "Latencia p95", "series": 0, "values": []}, {"panel": "Target Laravel", "series": 1, "values": ["1"]}, {"panel": "Alertas activas", "series": 0, "values": []}]
+PASS actual idle state: up=1, RPS=0, ratio/latencies absent
+PASS header / audit / JSON log correlation: 7d6c29de-1cd0-4589-9303-593b672b8f38
+PASS 413 regression: Content-Length=2097152; pre-Laravel rejection; no marker in all Compose logs or regular log/temp files; safe Nginx JSON 413 and Laravel JSON; health/docs/metrics unchanged
+PASS 200 requests, concurrency 8, 4 FPM workers, 6 coherent concurrent scrapes
+PASS restart preserves SQLite counters
+PASS recreation resets metrics and preserves audit / Passport
+PASS 200 requests, concurrency 8, 4 FPM workers, 6 coherent concurrent scrapes
+PASS header / audit / JSON log correlation: 4fb0ff05-5883-4de8-99ff-e6518747983b
+PASS real SQLite lock: bounded wait, unchanged 401, coherent unchanged scrape
+PASS inaccessible metrics storage preserves 401; scrape returns 503
+PASS Grafana authentication, provisioning and real datasource queries: [{"panel": "Solicitudes por segundo", "series": 1, "values": ["2.1528747222222226"]}, {"panel": "Tráfico por ruta y estado", "series": 30, "values": ["0", "2.1528747222222226", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]}, {"panel": "Errores 4xx", "series": 1, "values": ["2.1528747222222226"]}, {"panel": "Errores 5xx", "series": 1, "values": ["0"]}, {"panel": "Porcentaje 5xx", "series": 1, "values": ["0"]}, {"panel": "Latencia media", "series": 1, "values": ["0.011398781178571436"]}, {"panel": "Latencia p95", "series": 1, "values": ["0.02395"]}, {"panel": "Target Laravel", "series": 1, "values": ["1"]}, {"panel": "Alertas activas", "series": 0, "values": []}]
+PASS header / audit / JSON log correlation: c9d6d3a0-a1f2-4d67-b728-2d2ad07ceb51
+PASS header / audit / JSON log correlation: 520dea13-9504-4686-b0a6-219b6baa498b
+PASS header / audit / JSON log correlation: 403b1db1-e021-4c85-ab67-430756e42e1d
+PASS header / audit / JSON log correlation: 7363b7bf-2ce4-41ce-9b9b-69b93c26ef22
+PASS 413 regression: Content-Length=2097152; pre-Laravel rejection; no marker in all Compose logs or regular log/temp files; safe Nginx JSON 413 and Laravel JSON; health/docs/metrics unchanged
+PASS JSON: 3 completions, INFO/WARNING/ERROR, UTC, finite durations, unique UUIDs, response/audit correlation; 1 sanitized exception; FPM stderr without prefixes; no secret markers; runtime rotation; pre-Laravel 413

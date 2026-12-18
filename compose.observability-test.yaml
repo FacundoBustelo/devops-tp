@@ -4,3 +4,5 @@ services:
     volumes:
       - ./tests/Support/observability/fpm.conf:/usr/local/etc/php-fpm.d/zzz-observability-test.conf:ro
       - ./tests/Support/observability/runtime.php:/tmp/observability-runtime.php:ro
+      - ./routes/observability.php:/tmp/observability-routes.php:ro
+      - ./tests/Support/observability/routes.php:/var/www/html/routes/observability.php:ro

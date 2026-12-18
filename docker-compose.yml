@@ -1,3 +1,9 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
 x-app: &app
   image: ${IMAGE_REPOSITORY:-devops-tp}-php:${APP_VERSION:-0.0.0-dev}
   build:
@@ -54,11 +60,13 @@ services:
 
   app:
     <<: *app
+    logging: *logging
     depends_on:
       init:
         condition: service_completed_successfully
 
   nginx:
+    logging: *logging
     image: ${IMAGE_REPOSITORY:-devops-tp}-nginx:${APP_VERSION:-0.0.0-dev}
     build:
       context: .

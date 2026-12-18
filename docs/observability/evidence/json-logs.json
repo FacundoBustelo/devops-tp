@@ -1,0 +1,105 @@
+{
+  "verified_at_utc": "2026-12-18T15:57:50.157995+00:00",
+  "result": "PASS",
+  "application_stream": "stderr",
+  "completions": 3,
+  "json_parse": "PASS",
+  "secret_markers_absent": true,
+  "rotation": {
+    "driver": "json-file",
+    "max-size": "10m",
+    "max-file": "3"
+  },
+  "requests": [
+    {
+      "response_status": 200,
+      "response_request_id": "be76764c-b6a8-4dce-8f50-720ba329e182",
+      "audit": {
+        "request_id": "be76764c-b6a8-4dce-8f50-720ba329e182",
+        "status": 200
+      },
+      "application_stderr": {
+        "message": "http_request_completed",
+        "context": {
+          "event": "http_request_completed",
+          "request_id": "be76764c-b6a8-4dce-8f50-720ba329e182",
+          "method": "POST",
+          "route": "test.json-logs.ok",
+          "status": 200,
+          "duration_ms": 43.536
+        },
+        "level": 200,
+        "level_name": "INFO",
+        "channel": "http",
+        "datetime": "2026-12-18T15:57:46.753226+00:00",
+        "extra": {}
+      }
+    },
+    {
+      "response_status": 404,
+      "response_request_id": "0074d803-16b1-4309-827b-4ff77596ee1c",
+      "audit": {
+        "request_id": "0074d803-16b1-4309-827b-4ff77596ee1c",
+        "status": 404
+      },
+      "application_stderr": {
+        "message": "http_request_completed",
+        "context": {
+          "event": "http_request_completed",
+          "request_id": "0074d803-16b1-4309-827b-4ff77596ee1c",
+          "method": "POST",
+          "route": "api.unmatched",
+          "status": 404,
+          "duration_ms": 16.076
+        },
+        "level": 300,
+        "level_name": "WARNING",
+        "channel": "http",
+        "datetime": "2026-12-18T15:57:47.126531+00:00",
+        "extra": {}
+      }
+    },
+    {
+      "response_status": 500,
+      "response_request_id": "a10b777f-3dec-491d-925c-922602ec2e7a",
+      "audit": {
+        "request_id": "a10b777f-3dec-491d-925c-922602ec2e7a",
+        "status": 500
+      },
+      "application_stderr": {
+        "message": "http_request_completed",
+        "context": {
+          "event": "http_request_completed",
+          "request_id": "a10b777f-3dec-491d-925c-922602ec2e7a",
+          "method": "POST",
+          "route": "test.json-logs.failure",
+          "status": 500,
+          "duration_ms": 10.421
+        },
+        "level": 400,
+        "level_name": "ERROR",
+        "channel": "http",
+        "datetime": "2026-12-18T15:57:47.500573+00:00",
+        "extra": {}
+      }
+    }
+  ],
+  "exception": {
+    "message": "application_exception",
+    "context": {
+      "event": "application_exception",
+      "request_id": "a10b777f-3dec-491d-925c-922602ec2e7a",
+      "exception_type": "RuntimeException"
+    },
+    "level": 400,
+    "level_name": "ERROR",
+    "channel": "http",
+    "datetime": "2026-12-18T15:57:47.492395+00:00",
+    "extra": {}
+  },
+  "nginx_413": {
+    "source": "nginx",
+    "status": 413,
+    "duration_seconds": 0.0
+  }
+}

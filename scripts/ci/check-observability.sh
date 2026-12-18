@@ -30,5 +30,6 @@ compose+=(-f compose.monitoring.yaml -f compose.observability-test.yaml)
 # Explicit test-only seed in disposable APP_ENV=testing database.
 "${compose[@]}" exec -T app php /tmp/observability-runtime.php seed
 python3 scripts/observability/verify.py --env-file "$task_dir/compose.env"
+python3 scripts/observability/verify-json-logs.py --env-file "$task_dir/compose.env"
 "${compose[@]}" exec -T nginx wget -q -O - http://127.0.0.1:9091/metrics |
     "${compose[@]}" run --rm -T --no-deps --entrypoint /bin/promtool prometheus check metrics
