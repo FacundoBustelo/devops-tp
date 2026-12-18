@@ -1,0 +1,18 @@
+{
+  "version": "1.1.1",
+  "revision": "f48a9380c743aa90e00563e4de65de4756b10702",
+  "images": [
+    {
+      "image": "facubus/devops-tp-php:1.1.1",
+      "id": "sha256:7a525b19737bd08ee646b177879b6b719e99f4aa30cdcbfa6961d37ebb0891d2",
+      "platform": "linux/amd64",
+      "digest": "sha256:8f262a0a4e016e990e021a22d934b53de3c61d7b4a5a63b48cbcb1cba26885c8"
+    },
+    {
+      "image": "facubus/devops-tp-nginx:1.1.1",
+      "id": "sha256:191692222d7dfd1106d7d3ed20dd5ef305e21f616d4c04d38be8f59881d36acd",
+      "platform": "linux/amd64",
+      "digest": "sha256:2f1c82b4e691b458713a5edc9d239b255a88839c05edd2e8ec8e770b1e7655dd"
+    }
+  ]
+}

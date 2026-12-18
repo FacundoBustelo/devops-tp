@@ -1,5 +1,7 @@
 # Fase 4: CI y publicación versionada
 
+La verificación posterior del 18 de diciembre de 2026 se registra en [publicación y descarga desde Docker Hub](dockerhub-release.md), con la release `v1.1.1`, su commit y la demostración por digest. Las secciones siguientes conservan la evidencia histórica de fase 4.
+
 Implementación y validaciones locales del 22 de octubre de 2026 en `feat/github-actions-cicd`, creada desde `origin/main` actualizado, commit `fd42ffd4d27b150e3027fec140551d9be5d7acb7`. Se comprobó que `7abac05` (cierre de fase 3) es ancestro de esa base; `fd42ffd` integra el PR #3. El checkout estaba limpio antes de crear la rama. No se realizaron commits, push, PR, tags, despliegues ni publicaciones reales en Docker Hub.
 
 ## Archivos y comportamiento

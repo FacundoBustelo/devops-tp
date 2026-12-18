@@ -1,0 +1,27 @@
+Extracto del comprobador verify-published-images.sh; ejecución finalizó con código 0.
+Proyecto: devops-pull-tmp-agaybgr87y
+Release: https://github.com/FacundoBustelo/devops-tp/actions/runs/50314627550
+
+Verified facubus/devops-tp-php@sha256:8f262a0a4e016e990e021a22d934b53de3c61d7b4a5a63b48cbcb1cba26885c8: linux/amd64, version and revision match Actions
+Verified facubus/devops-tp-nginx@sha256:2f1c82b4e691b458713a5edc9d239b255a88839c05edd2e8ec8e770b1e7655dd: linux/amd64, version and revision match Actions
+devops-pull-tmp-agaybgr87y-app-1     facubus/devops-tp-php@sha256:8f262a0a4e016e990e021a22d934b53de3c61d7b4a5a63b48cbcb1cba26885c8     "app-entrypoint php-…"   app       25 seconds ago   Up 11 seconds (healthy)     9000/tcp
+devops-pull-tmp-agaybgr87y-init-1    facubus/devops-tp-php@sha256:8f262a0a4e016e990e021a22d934b53de3c61d7b4a5a63b48cbcb1cba26885c8     "app-entrypoint sh s…"   init      25 seconds ago   Exited (0) 12 seconds ago
+devops-pull-tmp-agaybgr87y-mysql-1   mysql:8.4.11@sha256:6ea90827b1100f8f2ae306a539f86d2c264a26ed435a2a9f75551dd5c3aeb242              "docker-entrypoint.s…"   mysql     25 seconds ago   Up 24 seconds (healthy)     33060/tcp, 127.0.0.1:32770->3306/tcp
+devops-pull-tmp-agaybgr87y-nginx-1   facubus/devops-tp-nginx@sha256:2f1c82b4e691b458713a5edc9d239b255a88839c05edd2e8ec8e770b1e7655dd   "nginx -g 'daemon of…"   nginx     25 seconds ago   Up 5 seconds (healthy)      80/tcp, 127.0.0.1:32771->8080/tcp
+200 /up (text/html)
+200 /docs (text/html)
+200 /docs/openapi.json (application/json)
+200 /docs/openapi.json/asset/swagger-ui.css (text/css)
+200 /docs/openapi.json/asset/favicon-32x32.png (image/png)
+200 /docs/openapi.json/asset/swagger-ui-bundle.js (application/javascript)
+200 /docs/openapi.json/asset/swagger-ui-standalone-preset.js (application/javascript)
+Documento servido idéntico al versionado; assets idénticos al paquete instalado.
+Published images verified: anonymous digest pulls, OCI labels, init, health, runtime and HTTP passed.
+ Container devops-pull-tmp-agaybgr87y-nginx-1 Removed
+ Container devops-pull-tmp-agaybgr87y-app-1 Removed
+ Container devops-pull-tmp-agaybgr87y-init-1 Removed
+ Container devops-pull-tmp-agaybgr87y-mysql-1 Removed
+ Volume devops-pull-tmp-agaybgr87y_mysql_data Removed
+ Volume devops-pull-tmp-agaybgr87y_passport_keys Removed
+ Network devops-pull-tmp-agaybgr87y_backend Removed
+ Network devops-pull-tmp-agaybgr87y_outbound Removed
