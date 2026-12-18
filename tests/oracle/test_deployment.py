@@ -232,11 +232,13 @@ class WorkflowTest(unittest.TestCase):
         gate = textwrap.dedent(required.split("        run: |\n", 1)[1])
         for event, oracle_result, expected in (("pull_request", "success", 0), ("pull_request", "failure", 1),
                 ("pull_request", "skipped", 1), ("push", "skipped", 0), ("push", "failure", 1)):
-            environment = dict(os.environ, QUALITY="success", PHPUNIT="success", OBSERVABILITY="success", ORACLE=oracle_result, EVENT_NAME=event)
+            environment = dict(os.environ, QUALITY="success", PHPUNIT="success", OBSERVABILITY="success", ORACLE=oracle_result,
+                               CONVENTIONAL_COMMITS="success" if event == "pull_request" else "skipped", EVENT_NAME=event)
             self.assertEqual(subprocess.run(["bash", "-e", "-c", gate], env=environment).returncode, expected)
         for name in ("QUALITY", "PHPUNIT", "OBSERVABILITY"):
             for event, oracle_result in (("pull_request", "success"), ("push", "skipped")):
-                environment = dict(os.environ, QUALITY="success", PHPUNIT="success", OBSERVABILITY="success", ORACLE=oracle_result, EVENT_NAME=event)
+                environment = dict(os.environ, QUALITY="success", PHPUNIT="success", OBSERVABILITY="success", ORACLE=oracle_result,
+                                   CONVENTIONAL_COMMITS="success" if event == "pull_request" else "skipped", EVENT_NAME=event)
                 environment[name] = "failure"
                 self.assertNotEqual(subprocess.run(["bash", "-e", "-c", gate], env=environment).returncode, 0)
 
